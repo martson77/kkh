@@ -17,6 +17,12 @@ import {
   socialMedia,
 } from "./site-data.mjs";
 import {
+  composerSortNames,
+  nonComposers,
+  repertoirePage,
+  repertoireYears,
+} from "./repertoire-data.mjs";
+import {
   formatVoicesWanted,
   getConcertPerformances,
   joinSwedishList,
@@ -24,7 +30,7 @@ import {
 
 const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const publicDir = path.join(rootDir, "public");
-const assetVersion = "20261025-mobile-overflow";
+const assetVersion = "20261203-repertoar";
 
 const imageVariantWidths = [500, 800, 1080, 1200, 1600, 2000, 2600, 3200];
 const knownImageWidths = {
@@ -1275,6 +1281,15 @@ ${concertEventButtonLine(concert, "concerts_upcoming", "              ")}       
       <div class="archive-grid">
         ${pastConcerts.map((concert) => renderPastConcertCard(concert)).join("")}
       </div>
+      <div class="section-actions">
+        ${button({
+          href: "/repertoar/",
+          label: "Hela repertoaren sedan 2017",
+          variant: "secondary",
+          track: "repertoire",
+          location: "concert_archive",
+        })}
+      </div>
     </div>
   </section>
   <section class="section-block">
@@ -1619,6 +1634,15 @@ function renderAboutPage() {
       ${aboutPage.profileParagraphs
         .map((paragraph) => `<p class="section-copy">${paragraph}</p>`)
         .join("")}
+      <div class="section-actions">
+        ${button({
+          href: "/repertoar/",
+          label: "Se allt vi har sjungit sedan 2017",
+          variant: "secondary",
+          track: "repertoire",
+          location: "about_profile",
+        })}
+      </div>
     </div>
     <div class="info-panel">
       <h2>Kören i korthet</h2>
@@ -1707,6 +1731,8 @@ function joinFaqItems() {
   return [...voicesItem, ...joinFaq];
 }
 
+const repertoireUrlText = "kammarkorenhogalid.se/repertoar";
+
 function renderFaqAnswer(text) {
   return escapeHtml(text)
     .replaceAll(
@@ -1719,6 +1745,10 @@ function renderFaqAnswer(text) {
     .replaceAll(
       site.email,
       `<a href="mailto:${site.email}" data-track="join_choir" data-track-location="join_faq">${site.email}</a>`
+    )
+    .replaceAll(
+      repertoireUrlText,
+      `<a href="/repertoar/" data-track="repertoire" data-track-location="join_faq">${repertoireUrlText}</a>`
     );
 }
 
@@ -1825,6 +1855,384 @@ function renderJoinPage() {
   });
 }
 
+const stockholmToday = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Stockholm",
+}).format(now);
+
+const repertoireEvents = repertoireYears.flatMap((yearEntry) =>
+  yearEntry.events.map((event) => ({ ...event, year: yearEntry.year }))
+);
+
+function repertoireWorks(event) {
+  return event.works.map(([composer, title, extra = {}]) => ({
+    composer,
+    title,
+    ...extra,
+  }));
+}
+
+function isRepertoireComposer(composer) {
+  return Boolean(composer) && !nonComposers.includes(composer);
+}
+
+// Excerpts ("Sanctus ur Requiem") count as the parent work, and catalogue
+// numbers or movement lists after a comma or colon are ignored.
+function repertoireWorkKey(work) {
+  const excerptOf = work.title.match(/\(?\bur ([^)]+)\)?\s*$/);
+  const base = (excerptOf ? excerptOf[1] : work.title).split(/[,:(]/)[0];
+  return `${work.composer || ""}|${base.trim().toLowerCase()}`;
+}
+
+function isUpcomingRepertoireEvent(event) {
+  const dates = [event.date, ...(event.alsoOn || [])].filter(Boolean);
+  return dates.length > 0 && dates.some((date) => date >= stockholmToday);
+}
+
+function composerSortName(composer) {
+  return composerSortNames[composer] || composer.split(" ").at(-1);
+}
+
+function repertoireStats() {
+  const works = new Set();
+  const composerCounts = new Map();
+
+  for (const event of repertoireEvents) {
+    const composersInEvent = new Set();
+
+    for (const work of repertoireWorks(event)) {
+      works.add(repertoireWorkKey(work));
+
+      if (isRepertoireComposer(work.composer)) {
+        composersInEvent.add(work.composer);
+      }
+    }
+
+    for (const composer of composersInEvent) {
+      composerCounts.set(composer, (composerCounts.get(composer) || 0) + 1);
+    }
+  }
+
+  const composers = [...composerCounts.entries()].map(([name, count]) => ({
+    name,
+    count,
+    sortName: composerSortName(name),
+  }));
+
+  return {
+    eventCount: repertoireEvents.filter((event) => !isUpcomingRepertoireEvent(event)).length,
+    workCount: works.size,
+    composers,
+  };
+}
+
+function repertoireHighlightYears(highlight) {
+  const years = new Set();
+
+  for (const event of repertoireEvents) {
+    if (
+      repertoireWorks(event).some(
+        (work) => work.composer === highlight.composer && work.title.startsWith(highlight.title)
+      )
+    ) {
+      years.add(event.year);
+    }
+  }
+
+  return [...years].sort((a, b) => a - b);
+}
+
+function repertoirePremieres() {
+  return repertoireEvents.flatMap((event) =>
+    repertoireWorks(event)
+      .filter((work) => work.premiere)
+      .map((work) => ({ ...work, year: event.year }))
+  );
+}
+
+function formatRepertoireDate(event) {
+  if (event.dateLabel) {
+    return event.dateLabel;
+  }
+
+  if (!event.date) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat("sv-SE", {
+    day: "numeric",
+    month: "long",
+    timeZone: "Europe/Stockholm",
+  }).format(new Date(`${event.date}T12:00:00Z`));
+}
+
+function repertoireConcertLinks(event, isUpcoming) {
+  const linkedConcerts = (event.slugs || [])
+    .map((slug) => concerts.find((concert) => concert.slug === slug))
+    .filter((concert) => concert && hasConcertDetailPage(concert));
+
+  if (!linkedConcerts.length) {
+    return "";
+  }
+
+  if (isUpcoming) {
+    return `\n        <div class="repertoire-event-actions">${linkedConcerts
+      .map((concert) =>
+        button({
+          href: `/konserter/${concert.slug}/`,
+          label: hasTicketLink(concert) ? "Biljetter och info" : "Läs om konserten",
+          track: "concert_detail",
+          location: "repertoire",
+        })
+      )
+      .join("")}</div>`;
+  }
+
+  return `\n        <p class="repertoire-event-links">${linkedConcerts
+    .map(
+      (concert) =>
+        `<a href="/konserter/${concert.slug}/" data-track="concert_archive_detail" data-track-location="repertoire">${
+          linkedConcerts.length > 1 ? `Konsertsidan – ${escapeHtml(concert.venue)}` : "Läs om konserten"
+        }</a>`
+    )
+    .join(" · ")}</p>`;
+}
+
+function renderRepertoireWork(work) {
+  const tags = [
+    work.premiere ? '<span class="repertoire-tag">Uruppförande</span>' : "",
+    work.note ? `<span class="repertoire-tag repertoire-tag--muted">${escapeHtml(work.note)}</span>` : "",
+  ].join("");
+
+  return `<li data-repertoire-work>${
+    work.composer ? `<span class="repertoire-composer">${escapeHtml(work.composer)}</span>` : ""
+  }<span class="repertoire-work-title">${escapeHtml(work.title)}</span>${tags}</li>`;
+}
+
+function renderRepertoireEvent(event) {
+  const isUpcoming = isUpcomingRepertoireEvent(event);
+  const heading = event.name || event.type;
+  const meta = [event.venue, event.note].filter(Boolean).map(escapeHtml).join(" · ");
+  const date = formatRepertoireDate(event);
+
+  return `<article class="repertoire-event${isUpcoming ? " repertoire-event--upcoming" : ""}" data-repertoire-event>
+      <div class="repertoire-event-when">${
+        date ? `<p class="repertoire-event-date">${escapeHtml(date)}</p>` : ""
+      }${isUpcoming ? '<span class="repertoire-badge">Kommande</span>' : ""}</div>
+      <div class="repertoire-event-body">
+        ${event.name ? `<p class="repertoire-event-type">${escapeHtml(event.type)}</p>` : ""}
+        <h4 class="repertoire-event-title">${escapeHtml(heading)}</h4>${
+          meta ? `\n        <p class="repertoire-event-meta">${meta}</p>` : ""
+        }
+        <ul class="repertoire-works">
+          ${repertoireWorks(event).map(renderRepertoireWork).join("\n          ")}
+        </ul>${repertoireConcertLinks(event, isUpcoming)}
+      </div>
+    </article>`;
+}
+
+function renderComposerChip(composer) {
+  return `<a href="#repertoar-lista" class="repertoire-chip" data-repertoire-query="${escapeHtml(
+    composer.name
+  )}">${escapeHtml(composer.name)} <span class="repertoire-chip-count" aria-label="${
+    composer.count
+  } framträdanden">${composer.count}</span></a>`;
+}
+
+function renderRepertoirePage() {
+  const stats = repertoireStats();
+  const yearsNewestFirst = [...repertoireYears].reverse();
+  const firstYear = repertoireYears[0].year;
+  const mostPerformed = [...stats.composers]
+    .sort((a, b) => b.count - a.count || a.sortName.localeCompare(b.sortName, "sv"))
+    .slice(0, 14);
+  const alphabetical = [...stats.composers].sort(
+    (a, b) => a.sortName.localeCompare(b.sortName, "sv") || a.name.localeCompare(b.name, "sv")
+  );
+  const premieres = repertoirePremieres();
+  const description = `Allt Kammarkören Högalid har sjungit sedan ${firstYear}: ${stats.workCount} verk av ${stats.composers.length} tonsättare, från Byrd och Monteverdi till Pärt och nyskrivna uruppföranden.`;
+
+  const sections = `<section class="fact-strip">
+  <div class="site-container">
+    <div class="fact-grid">
+      <article class="fact-card">
+        <p class="fact-value">${stats.workCount} verk</p>
+        <p class="fact-label">från renässans till nyskrivet</p>
+      </article>
+      <article class="fact-card">
+        <p class="fact-value">${stats.composers.length} tonsättare</p>
+        <p class="fact-label">från Josquin och Byrd till Pärt och Tscholl</p>
+      </article>
+      <article class="fact-card">
+        <p class="fact-value">${stats.eventCount} framträdanden</p>
+        <p class="fact-label">konserter, gudstjänster och turnéer sedan ${firstYear}</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section-block">
+  <div class="site-container section-grid repertoire-intro-grid">
+    <div>
+      <p class="eyebrow">Ett urval</p>
+      <h2 class="section-title">Större verk vi har framfört</h2>
+      <ul class="repertoire-highlights">
+        ${repertoirePage.highlights
+          .map((highlight) => {
+            const years = repertoireHighlightYears(highlight);
+            return `<li><span class="repertoire-highlight-title">${escapeHtml(
+              highlight.label || highlight.title
+            )}</span><span class="repertoire-highlight-composer">${escapeHtml(
+              highlight.composer
+            )}${years.length ? ` · ${years.join(", ")}` : ""}</span></li>`;
+          })
+          .join("\n        ")}
+      </ul>
+      ${
+        premieres.length
+          ? `<h3 class="repertoire-subtitle">Uruppföranden</h3>
+      <ul class="repertoire-highlights repertoire-highlights--compact">
+        ${premieres
+          .map(
+            (work) =>
+              `<li><span class="repertoire-highlight-title">${escapeHtml(
+                work.title
+              )}</span><span class="repertoire-highlight-composer">${escapeHtml(
+                work.composer
+              )} · ${work.year}</span></li>`
+          )
+          .join("\n        ")}
+      </ul>`
+          : ""
+      }
+    </div>
+    <aside class="calendar-panel repertoire-cta-panel">
+      <p class="calendar-panel-kicker">${escapeHtml(featuredConcertLabel)}</p>
+      <h2 class="calendar-panel-title">${escapeHtml(featuredConcert.title)}</h2>
+      <p class="calendar-panel-copy">${escapeHtml(formatConcertDateTime(featuredConcert))} · ${escapeHtml(
+        featuredConcert.venue
+      )}</p>
+      <div class="calendar-panel-actions">
+        ${button({
+          href: `/konserter/${featuredConcert.slug}/`,
+          label: hasTicketLink(featuredConcert) ? "Biljetter och info" : "Läs om konserten",
+          track: "concert_detail",
+          location: "repertoire_aside",
+        })}
+      </div>
+      <div class="repertoire-cta-divider" role="presentation"></div>
+      <p class="calendar-panel-kicker">Sjung med oss</p>
+      <h2 class="calendar-panel-title">Vill du sjunga den här musiken?</h2>
+      <p class="calendar-panel-copy">Vi söker sångare med god körvana och notläsning. Repetitioner torsdagar 18.30–21.30 i Högalids församlingshus.</p>
+      <div class="calendar-panel-actions">
+        ${button({
+          href: "/sjung-med-oss/",
+          label: "Så provsjunger du",
+          variant: "secondary",
+          track: "join_choir",
+          location: "repertoire_aside",
+        })}
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section-block section-block--muted">
+  <div class="site-container">
+    <div class="section-heading">
+      <p class="eyebrow">Tonsättare</p>
+      <h2 class="section-title">De tonsättare vi har sjungit oftast</h2>
+      <p class="section-copy">Siffran visar hur många konserter och gudstjänster tonsättaren har funnits med i. Välj ett namn för att se allt vi har sjungit.</p>
+    </div>
+    <div class="repertoire-chip-list">
+      ${mostPerformed.map(renderComposerChip).join("\n      ")}
+    </div>
+    <details class="repertoire-all-composers">
+      <summary>Visa alla ${stats.composers.length} tonsättare (A–Ö)</summary>
+      <div class="repertoire-chip-list">
+        ${alphabetical.map(renderComposerChip).join("\n        ")}
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section-block" id="repertoar-lista" data-repertoire>
+  <div class="site-container">
+    <div class="section-heading">
+      <p class="eyebrow">År för år</p>
+      <h2 class="section-title">Allt vi har sjungit sedan ${firstYear}</h2>
+    </div>
+    <div class="repertoire-toolbar">
+      <form class="repertoire-search" role="search" data-repertoire-form>
+        <label for="repertoire-query">Sök tonsättare, verk eller plats</label>
+        <div class="repertoire-search-row">
+          <input id="repertoire-query" type="search" name="q" autocomplete="off" placeholder="T.ex. Bach, Magnificat eller Vasamuseet" data-repertoire-input/>
+          <button type="button" class="cta-button cta-button--ghost" data-repertoire-clear hidden>Rensa</button>
+        </div>
+        <p class="repertoire-status" aria-live="polite" data-repertoire-status></p>
+      </form>
+      <nav class="repertoire-year-nav" aria-label="Hoppa till år">
+        ${yearsNewestFirst
+          .map(
+            (yearEntry) =>
+              `<a href="#ar-${yearEntry.year}" class="repertoire-year-link" data-repertoire-year-link="${yearEntry.year}">${yearEntry.year}</a>`
+          )
+          .join("\n        ")}
+      </nav>
+    </div>
+    <p class="repertoire-empty" data-repertoire-empty hidden>Inga träffar. Prova ett annat namn eller rensa sökningen.</p>
+    ${yearsNewestFirst
+      .map(
+        (yearEntry) => `<section class="repertoire-year" id="ar-${yearEntry.year}" data-repertoire-year="${yearEntry.year}">
+    <h3 class="repertoire-year-title">${yearEntry.year}</h3>${
+      yearEntry.note ? `\n    <p class="repertoire-year-note">${escapeHtml(yearEntry.note)}</p>` : ""
+    }
+    ${[...yearEntry.events]
+      .reverse()
+      .map((event) => renderRepertoireEvent({ ...event, year: yearEntry.year }))
+      .join("\n    ")}
+  </section>`
+      )
+      .join("\n    ")}
+  </div>
+</section>
+<section class="section-block section-block--muted">
+  <div class="site-container section-grid">
+    <div>
+      <p class="eyebrow">Nästa kapitel</p>
+      <h2 class="section-title">Hör oss live – eller sjung med.</h2>
+      <p class="section-copy">Repertoaren växer varje termin. Kom och lyssna på nästa konsert i Högalidskyrkan, eller hör av dig om du vill vara med och sjunga nästa program.</p>
+    </div>
+    <div class="info-panel">
+      <div class="stack-actions">
+        ${button({
+          href: "/konserter/",
+          label: "Se kommande konserter",
+          track: "concert_list",
+          location: "repertoire_footer",
+        })}
+        ${button({
+          href: "/sjung-med-oss/",
+          label: "Sjung med oss",
+          variant: "secondary",
+          track: "join_choir",
+          location: "repertoire_footer",
+        })}
+      </div>
+    </div>
+  </div>
+</section>`;
+
+  return renderSimplePage({
+    currentPath: "/repertoar/",
+    pageTitle: `Repertoar | ${site.name}`,
+    description,
+    title: repertoirePage.title,
+    lead: repertoirePage.lead,
+    image: site.choirImage,
+    imageAlt: site.choirImageAlt,
+    imageCredit: site.choirImageCredit,
+    sections,
+    pageType: "repertoire",
+  });
+}
+
 function toIcsTimestamp(value) {
   const date = new Date(value);
   const pad = (number) => String(number).padStart(2, "0");
@@ -1917,6 +2325,7 @@ function renderSitemapXml() {
     "/om-oss/",
     "/dirigenten/",
     "/sjung-med-oss/",
+    "/repertoar/",
     ...detailedConcerts.map((concert) => `/konserter/${concert.slug}/`),
   ];
 
@@ -1963,6 +2372,7 @@ async function main() {
   await writeFile("om-oss/index.html", renderAboutPage());
   await writeFile("dirigenten/index.html", renderConductorPage());
   await writeFile("sjung-med-oss/index.html", renderJoinPage());
+  await writeFile("repertoar/index.html", renderRepertoirePage());
 
   for (const concert of detailedConcerts) {
     await writeFile(

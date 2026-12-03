@@ -10,6 +10,7 @@ The site was originally mirrored from the public Webflow site, but it is now mai
 - `scripts/mirror-site.mjs` refreshes the original mirrored snapshot and downloads external assets.
 - `scripts/build-site.mjs` rebuilds the current site pages, concert pages, and calendar files from structured content.
 - `scripts/site-data.mjs` is the main content source for concerts, choir information, metadata, and CTA copy.
+- `scripts/repertoire-data.mjs` holds everything the choir has sung since 2017 and drives the `/repertoar/` page (composer index, highlights, search). Add new performances at the end of the right year.
 - `docs/deploy-cloudflare-pages.md` describes deployment to Cloudflare Pages.
 - `docs/dns-cutover.md` contains DNS handoff instructions.
 

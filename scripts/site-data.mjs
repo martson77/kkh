@@ -248,7 +248,7 @@ export const joinFaq = [
   {
     question: "Vilken musik sjunger kören?",
     answer:
-      "Vi sjunger musik från renässansen till samtida och nyskriven körmusik, både a cappella och med orkester. Bland tonsättarna finns Monteverdi, Bach, Händel, Zelenka, Britten, Pärt och Palmeri.",
+      "Vi sjunger musik från renässansen till samtida och nyskriven körmusik, både a cappella och med orkester. Bland tonsättarna finns Monteverdi, Bach, Händel, Zelenka, Britten, Pärt och Palmeri. Allt kören har sjungit sedan 2017 finns på kammarkorenhogalid.se/repertoar.",
   },
   {
     question: "Hur många konserter gör kören?",

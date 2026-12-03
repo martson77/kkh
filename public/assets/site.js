@@ -183,6 +183,143 @@
     showQuote(currentIndex);
   }
 
+  function normalizeSearchText(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function initRepertoire(root) {
+    const input = root.querySelector("[data-repertoire-input]");
+    const form = root.querySelector("[data-repertoire-form]");
+    const clearButton = root.querySelector("[data-repertoire-clear]");
+    const status = root.querySelector("[data-repertoire-status]");
+    const emptyMessage = root.querySelector("[data-repertoire-empty]");
+    const years = Array.from(root.querySelectorAll("[data-repertoire-year]"));
+    const yearLinks = Array.from(root.querySelectorAll("[data-repertoire-year-link]"));
+    const events = Array.from(root.querySelectorAll("[data-repertoire-event]")).map((element) => ({
+      element,
+      text: normalizeSearchText(element.textContent),
+      works: Array.from(element.querySelectorAll("[data-repertoire-work]")).map((work) => ({
+        element: work,
+        text: normalizeSearchText(work.textContent),
+      })),
+    }));
+
+    if (!input || !events.length) {
+      return;
+    }
+
+    let trackTimer;
+
+    function applyFilter(rawQuery, { updateUrl = true } = {}) {
+      const query = normalizeSearchText(rawQuery);
+      const terms = query ? query.split(" ") : [];
+      let visibleCount = 0;
+
+      events.forEach((event) => {
+        const isMatch = terms.every((term) => event.text.includes(term));
+        let hasWorkMatch = false;
+
+        event.element.hidden = !isMatch;
+
+        event.works.forEach((work) => {
+          const workMatches =
+            isMatch && terms.length > 0 && terms.every((term) => work.text.includes(term));
+          work.element.classList.toggle("is-match", workMatches);
+          hasWorkMatch = hasWorkMatch || workMatches;
+        });
+
+        event.element.classList.toggle("has-work-match", hasWorkMatch);
+
+        if (isMatch) {
+          visibleCount += 1;
+        }
+      });
+
+      years.forEach((year) => {
+        const hasVisibleEvents = Boolean(
+          year.querySelector("[data-repertoire-event]:not([hidden])")
+        );
+        year.hidden = !hasVisibleEvents;
+        yearLinks
+          .filter((link) => link.dataset.repertoireYearLink === year.dataset.repertoireYear)
+          .forEach((link) => {
+            link.hidden = !hasVisibleEvents;
+          });
+      });
+
+      if (clearButton) {
+        clearButton.hidden = !terms.length;
+      }
+
+      if (emptyMessage) {
+        emptyMessage.hidden = visibleCount > 0;
+      }
+
+      if (status) {
+        status.textContent = terms.length
+          ? `${visibleCount} av ${events.length} framträdanden matchar ”${rawQuery.trim()}”.`
+          : "";
+      }
+
+      if (updateUrl && window.history?.replaceState) {
+        const url = new URL(window.location.href);
+
+        if (terms.length) {
+          url.searchParams.set("q", rawQuery.trim());
+        } else {
+          url.searchParams.delete("q");
+        }
+
+        window.history.replaceState(null, "", url);
+      }
+
+      window.clearTimeout(trackTimer);
+
+      if (terms.length && typeof window.gtag === "function") {
+        trackTimer = window.setTimeout(() => {
+          window.gtag("event", "repertoire_search", {
+            search_term: rawQuery.trim(),
+            results: visibleCount,
+          });
+        }, 1200);
+      }
+    }
+
+    input.addEventListener("input", () => {
+      applyFilter(input.value);
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      applyFilter(input.value);
+    });
+
+    clearButton?.addEventListener("click", () => {
+      input.value = "";
+      applyFilter("");
+      input.focus();
+    });
+
+    document.querySelectorAll("[data-repertoire-query]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.dataset.repertoireQuery || "";
+        applyFilter(input.value);
+      });
+    });
+
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+
+    if (initialQuery) {
+      input.value = initialQuery;
+      applyFilter(initialQuery, { updateUrl: false });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".navigation.w-nav").forEach((nav, index) => {
       initNavigation(nav, index);
@@ -190,6 +327,10 @@
 
     document.querySelectorAll("[data-audience-quotes]").forEach((root) => {
       initAudienceQuotes(root);
+    });
+
+    document.querySelectorAll("[data-repertoire]").forEach((root) => {
+      initRepertoire(root);
     });
 
     document.addEventListener("click", async (event) => {
