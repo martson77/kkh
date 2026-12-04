@@ -478,7 +478,7 @@ export const repertoireYears = [
         ],
       },
       {
-        date: "2022-09-19",
+        date: "2022-09-18",
         type: "Högmässa",
         works: [
           ["William Byrd", "Justorum animae"],
@@ -648,7 +648,7 @@ export const repertoireYears = [
         dateLabel: "Maj–juni",
         type: "Konsertturné",
         name: "I love thee and thee alone",
-        venue: "Högalidskyrkan 26 maj, Stora Tuna kyrka 7 maj och Leksands kyrka 8 juni",
+        venue: "Högalidskyrkan 26 maj, Stora Tuna kyrka 7 juni och Leksands kyrka 8 juni",
         works: [
           ["Ralph Vaughan Williams", "The turtle dove"],
           ["Matthias Sköld", "Vår"],

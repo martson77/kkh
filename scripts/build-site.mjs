@@ -1392,7 +1392,11 @@ function renderConcertDetailPage(concert) {
           .map((paragraph) => `<p class="section-copy">${paragraph}</p>`)
           .join("")}${renderConcertLunch(concert)}
         <section class="detail-section">
-          <h2>Program</h2>
+          <h2>Program</h2>${
+            concert.programIntro
+              ? `\n          <p class="section-copy">${escapeHtml(concert.programIntro)}</p>`
+              : ""
+          }
           <ul class="bullet-list">
             ${concert.program.map((item) => `<li>${item}</li>`).join("")}
           </ul>
