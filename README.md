@@ -96,6 +96,22 @@ The script:
 
 Details and caveats are documented in [docs/visit-stockholm.md](docs/visit-stockholm.md).
 
+## Automatic rebuilds
+
+`.github/workflows/rebuild-site.yml` runs `npm run build-site` three times a day (about 03, 18 and 21 Stockholm time) and commits to `main` only if the generated files changed. That keeps date-based content current without manual work: the next concert on the homepage and in the menu, upcoming vs past concerts, "Kommande" labels on `/repertoar/`, lunch teasers and calendar files. It can also be started by hand from the Actions tab ("Rebuild site" → "Run workflow").
+
+Hand-written texts (for example a concert description in future tense) still need to be updated in `scripts/site-data.mjs` after a concert.
+
+When no upcoming concert is left in `concerts`, the site shows "Nya konserter publiceras snart" (`homePage.nextConcertPanel.empty`) instead of failing the build.
+
+To preview how the site will look on a given date, set `SITE_BUILD_DATE`:
+
+```bash
+SITE_BUILD_DATE=2027-01-10 npm run build-site
+```
+
+Rebuild without it afterwards so `public/` matches today's date before committing.
+
 ## Deployment
 
 Deploy with Cloudflare Pages using Git integration and no build step inside Cloudflare.

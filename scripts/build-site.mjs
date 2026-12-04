@@ -49,17 +49,26 @@ const knownImageWidths = {
     1826,
 };
 
-const now = new Date();
+// SITE_BUILD_DATE lets you preview the site as it will look on a given date,
+// e.g. SITE_BUILD_DATE=2027-01-10 npm run build-site
+const now = process.env.SITE_BUILD_DATE ? new Date(process.env.SITE_BUILD_DATE) : new Date();
+
+if (Number.isNaN(now.getTime())) {
+  throw new Error(`Ogiltigt SITE_BUILD_DATE: ${process.env.SITE_BUILD_DATE}`);
+}
+
 const upcomingConcerts = concerts
   .filter((concert) => new Date(concert.start) >= now && concert.slug)
   .sort((a, b) => new Date(a.start) - new Date(b.start));
 const pastConcerts = concerts
   .filter((concert) => new Date(concert.start) < now || !concert.slug)
   .sort((a, b) => new Date(b.start) - new Date(a.start));
+// May be undefined between seasons; pages then show `homePage.nextConcertPanel.empty`.
 const nextConcert = upcomingConcerts[0];
+const emptyConcertCopy = homePage.nextConcertPanel.empty;
 
 if (!nextConcert) {
-  throw new Error("Ingen kommande konsert hittades i site-data.mjs.");
+  console.warn("Ingen kommande konsert hittades i site-data.mjs – sajten visar att nya konserter publiceras snart.");
 }
 
 // Prioritize our local audience without changing the chronological concert list.
@@ -286,7 +295,11 @@ function renderNavigation(currentPath) {
         <img src="${site.logo}" width="Auto" height="70" alt="Kammarkören Högalid" class="logo-image"/>
       </a>
       <nav role="navigation" class="navigation-items w-nav-menu">
-        ${navLink(featuredConcertLabel, `/konserter/${featuredConcert.slug}/`, currentPath)}
+        ${
+          featuredConcert
+            ? navLink(featuredConcertLabel, `/konserter/${featuredConcert.slug}/`, currentPath)
+            : ""
+        }
         ${navLink("Konserter", "/konserter/", currentPath)}
         ${navLink("Sjung med oss", "/sjung-med-oss/", currentPath)}
         ${navLink("Om kören", "/om-oss/", currentPath)}
@@ -947,6 +960,86 @@ function renderConcertLunch(concert) {
         </section>`;
 }
 
+function renderHomeConcertPanel() {
+  return `<aside class="highlight-panel">
+    <p class="highlight-panel-kicker">${featuredConcertLabel}</p>
+    <h2 class="highlight-panel-title">${featuredConcert.title}</h2>
+    <p class="highlight-panel-meta">${formatConcertDateTime(featuredConcert)} · ${featuredConcert.venue}</p>
+    <p class="highlight-panel-copy">${
+      hasTicketLink(featuredConcert)
+        ? homePage.nextConcertPanel.withTicketTitle
+        : homePage.nextConcertPanel.withoutTicketTitle
+    } ${featuredConcert.teaser}</p>${renderLunchTeaser(featuredConcert, "home_panel", "          ")}
+    <div class="highlight-panel-actions">
+      ${
+        hasTicketLink(featuredConcert)
+          ? concertTicketButtons(featuredConcert, {
+              location: "home_panel",
+              indent: "            ",
+            })
+          : button({
+              href: `/konserter/${featuredConcert.slug}/`,
+              label: "Se konsertinfo",
+              variant: "secondary",
+              location: "home_panel",
+            })
+      }
+      ${button({
+        href: `/kalender/${featuredConcert.slug}.ics`,
+        label: "Spara i kalendern",
+        variant: "ghost",
+        track: "add_to_calendar",
+        location: "home_panel",
+      })}
+      ${
+        hasEventLink(featuredConcert)
+          ? button({
+              href: featuredConcert.eventUrl,
+              label: "Facebook-evenemang",
+              variant: "ghost",
+              track: "facebook_event",
+              location: "home_panel",
+              newTab: true,
+            })
+          : ""
+      }
+    </div>
+  </aside>`;
+}
+
+// Between seasons, invite visitors to follow the choir instead of showing a past concert.
+// `panel` is "highlight-panel" or "calendar-panel"; both share the same child class names.
+function renderNoUpcomingConcertPanel({
+  panel = "highlight-panel",
+  location = "home_panel",
+  tag = "aside",
+  showKicker = true,
+} = {}) {
+  return `<${tag} class="${panel}">${
+    showKicker ? `\n  <p class="${panel}-kicker">${escapeHtml(emptyConcertCopy.eyebrow)}</p>` : ""
+  }
+  <h2 class="${panel}-title">${escapeHtml(emptyConcertCopy.title)}</h2>
+  <p class="${panel}-copy">${escapeHtml(emptyConcertCopy.copy)}</p>
+  <div class="${panel}-actions">
+    ${button({
+      href: site.facebook,
+      label: "Följ oss på Facebook",
+      variant: "secondary",
+      track: "social_follow",
+      location,
+      newTab: true,
+    })}
+    ${button({
+      href: "webcal://www.kammarkorenhogalid.se/kalender/kammarkoren-hogalid.ics",
+      label: "Prenumerera på kalendern",
+      variant: "ghost",
+      track: "add_to_calendar_feed",
+      location,
+    })}
+  </div>
+</${tag}>`;
+}
+
 function renderHomePage() {
   const latestPastConcert = pastConcerts[0];
   const featuredProject = futureProjects[0];
@@ -962,7 +1055,9 @@ function renderHomePage() {
     url: site.baseUrl,
     image: absoluteUrl(site.choirImageSocial),
     sameAs: [site.facebook, site.instagram],
-    event: upcomingConcerts.flatMap((concert) => concertEventsJsonLd(concert)),
+    ...(upcomingConcerts.length
+      ? { event: upcomingConcerts.flatMap((concert) => concertEventsJsonLd(concert)) }
+      : {}),
   };
 
   const body = `<main>
@@ -974,8 +1069,12 @@ function renderHomePage() {
         <p class="hero-lead">${homePage.hero.lead}</p>
         <div class="hero-actions">
           ${button({
-            href: `/konserter/${featuredConcert.slug}/`,
-            label: nextHomeConcert ? "Se nästa konsert i Högalid" : "Se nästa konsert",
+            href: featuredConcert ? `/konserter/${featuredConcert.slug}/` : "/konserter/",
+            label: featuredConcert
+              ? nextHomeConcert
+                ? "Se nästa konsert i Högalid"
+                : "Se nästa konsert"
+              : "Se konserter",
             location: "home_hero",
           })}
           ${button({
@@ -1003,50 +1102,7 @@ function renderHomePage() {
           sizes: "(max-width: 991px) 100vw, 44vw",
           eager: true,
         })}
-        <aside class="highlight-panel">
-          <p class="highlight-panel-kicker">${featuredConcertLabel}</p>
-          <h2 class="highlight-panel-title">${featuredConcert.title}</h2>
-          <p class="highlight-panel-meta">${formatConcertDateTime(featuredConcert)} · ${featuredConcert.venue}</p>
-          <p class="highlight-panel-copy">${
-            hasTicketLink(featuredConcert)
-              ? homePage.nextConcertPanel.withTicketTitle
-              : homePage.nextConcertPanel.withoutTicketTitle
-          } ${featuredConcert.teaser}</p>${renderLunchTeaser(featuredConcert, "home_panel", "          ")}
-          <div class="highlight-panel-actions">
-            ${
-              hasTicketLink(featuredConcert)
-                ? concertTicketButtons(featuredConcert, {
-                    location: "home_panel",
-                    indent: "            ",
-                  })
-                : button({
-                    href: `/konserter/${featuredConcert.slug}/`,
-                    label: "Se konsertinfo",
-                    variant: "secondary",
-                    location: "home_panel",
-                  })
-            }
-            ${button({
-              href: `/kalender/${featuredConcert.slug}.ics`,
-              label: "Spara i kalendern",
-              variant: "ghost",
-              track: "add_to_calendar",
-              location: "home_panel",
-            })}
-            ${
-              hasEventLink(featuredConcert)
-                ? button({
-                    href: featuredConcert.eventUrl,
-                    label: "Facebook-evenemang",
-                    variant: "ghost",
-                    track: "facebook_event",
-                    location: "home_panel",
-                    newTab: true,
-                  })
-                : ""
-            }
-          </div>
-        </aside>
+        ${featuredConcert ? renderHomeConcertPanel() : renderNoUpcomingConcertPanel()}
         ${homeHeroImageCredit ? `<p class="hero-media-credit">${escapeHtml(homeHeroImageCredit)}</p>` : ""}
       </div>
     </div>
@@ -1174,9 +1230,9 @@ function renderHomePage() {
 
 function renderConcertsPage() {
   const upcomingSectionTitle =
-    upcomingConcerts.length > 1 ? "Kommande konserter" : "Nästa konsert";
+    upcomingConcerts.length === 1 ? "Nästa konsert" : "Kommande konserter";
   const upcomingSectionEyebrow =
-    upcomingConcerts.length > 1 ? "Kommande konserter" : "Aktuell konsert";
+    upcomingConcerts.length === 1 ? "Aktuell konsert" : "Konserter";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -1227,6 +1283,16 @@ function renderConcertsPage() {
         <h2 class="section-title">${upcomingSectionTitle}</h2>
       </div>
       <div class="concert-list">
+        ${
+          upcomingConcerts.length
+            ? ""
+            : renderNoUpcomingConcertPanel({
+                panel: "calendar-panel",
+                location: "concerts_upcoming",
+                tag: "div",
+                showKicker: false,
+              })
+        }
         ${upcomingConcerts
           .map(
             (concert, index) => `<article class="concert-card concert-card--upcoming">
@@ -1318,17 +1384,19 @@ ${concertEventButtonLine(concert, "concerts_upcoming", "              ")}       
       "Se nästa konsert med Kammarkören Högalid, spara datumet i kalendern och bläddra bland tidigare program.",
     urlPath: "/konserter/",
     currentPath: "/konserter/",
-    image: nextConcert.socialImage,
+    image: nextConcert?.socialImage,
     ogTitle: `Konserter | ${site.name}`,
     ogDescription:
       "Se nästa konsert, spara datumet i kalendern och upptäck tidigare program från Kammarkören Högalid.",
     pageType: "concerts",
     jsonLd,
     body,
-    preloadImage: {
-      src: nextConcert.heroImage,
-      sizes: "(max-width: 991px) 100vw, 42vw",
-    },
+    preloadImage: nextConcert
+      ? {
+          src: nextConcert.heroImage,
+          sizes: "(max-width: 991px) 100vw, 42vw",
+        }
+      : undefined,
   });
 }
 
@@ -1336,7 +1404,7 @@ function renderConcertDetailPage(concert) {
   const isPastConcert = new Date(concert.start) < now;
   const detailEyebrow = isPastConcert
     ? "Tidigare konsert"
-    : concert.slug === nextConcert.slug
+    : concert.slug === nextConcert?.slug
       ? "Nästa konsert"
       : "Kommande konsert";
   const ticketActionsTitle = isPastConcert
@@ -1428,7 +1496,7 @@ function renderConcertDetailPage(concert) {
       </div>
       <aside class="detail-aside">
         ${
-          isPastConcert
+          isPastConcert && featuredConcert
             ? `<div class="aside-card">
           <p class="aside-label">${featuredConcertLabel}</p>
           <h2>${featuredConcert.title}</h2>
@@ -2109,7 +2177,9 @@ function renderRepertoirePage() {
       }
     </div>
     <aside class="calendar-panel repertoire-cta-panel">
-      <p class="calendar-panel-kicker">${escapeHtml(featuredConcertLabel)}</p>
+      ${
+        featuredConcert
+          ? `<p class="calendar-panel-kicker">${escapeHtml(featuredConcertLabel)}</p>
       <h2 class="calendar-panel-title">${escapeHtml(featuredConcert.title)}</h2>
       <p class="calendar-panel-copy">${escapeHtml(formatConcertDateTime(featuredConcert))} · ${escapeHtml(
         featuredConcert.venue
@@ -2121,7 +2191,9 @@ function renderRepertoirePage() {
           track: "concert_detail",
           location: "repertoire_aside",
         })}
-      </div>
+      </div>`
+          : renderNoUpcomingConcertPanel({ panel: "calendar-panel", location: "repertoire_aside", tag: "div" })
+      }
       <div class="repertoire-cta-divider" role="presentation"></div>
       <p class="calendar-panel-kicker">Sjung med oss</p>
       <h2 class="calendar-panel-title">Vill du sjunga den här musiken?</h2>

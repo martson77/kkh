@@ -1,0 +1,45 @@
+# Rebuilds the static site a few times a day so date-based content updates
+# on its own: the next concert on the homepage and in the menu, upcoming vs
+# past concerts, "Kommande" labels on /repertoar/, lunch teasers and the
+# calendar files. It commits only when the generated files actually change,
+# and Cloudflare Pages deploys that commit like any other push to main.
+name: Rebuild site
+
+on:
+  schedule:
+    # UTC. In Stockholm: 03:17, 18:17 and 21:17 in winter, one hour later in summer.
+    # The evening runs move a concert to "tidigare" on the same day it was performed.
+    - cron: "17 2,17,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site
+        run: npm run build-site
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain -- public)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          git commit -m "Rebuild site for date-based content"
+          git push

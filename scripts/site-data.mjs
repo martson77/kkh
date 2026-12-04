@@ -43,6 +43,13 @@ export const homePage = {
     eyebrow: "Nästa konsert",
     withTicketTitle: "Läs om konserten och biljetterna.",
     withoutTicketTitle: "Läs om programmet och lägg till konserten i kalendern.",
+    // Shown automatically when no upcoming concert is left in `concerts`.
+    empty: {
+      eyebrow: "Kommande konserter",
+      title: "Nya konserter publiceras snart.",
+      copy:
+        "Följ oss på Facebook eller Instagram, eller prenumerera på konsertkalendern, så får du veta när nästa konsert är klar.",
+    },
   },
   about: {
     eyebrow: "Kort om kören",
