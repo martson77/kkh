@@ -30,7 +30,7 @@ import {
 
 const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const publicDir = path.join(rootDir, "public");
-const assetVersion = "20261203-repertoar";
+const assetVersion = "20261204-compact-search";
 
 const imageVariantWidths = [500, 800, 1080, 1200, 1600, 2000, 2600, 3200];
 const knownImageWidths = {
@@ -2169,7 +2169,6 @@ function renderRepertoirePage() {
           <input id="repertoire-query" type="search" name="q" autocomplete="off" placeholder="T.ex. Bach, Magnificat eller Vasamuseet" data-repertoire-input/>
           <button type="button" class="cta-button cta-button--ghost" data-repertoire-clear hidden>Rensa</button>
         </div>
-        <p class="repertoire-status" aria-live="polite" data-repertoire-status></p>
       </form>
       <nav class="repertoire-year-nav" aria-label="Hoppa till år">
         ${yearsNewestFirst
@@ -2179,6 +2178,7 @@ function renderRepertoirePage() {
           )
           .join("\n        ")}
       </nav>
+      <p class="repertoire-status" aria-live="polite" data-repertoire-status></p>
     </div>
     <p class="repertoire-empty" data-repertoire-empty hidden>Inga träffar. Prova ett annat namn eller rensa sökningen.</p>
     ${yearsNewestFirst

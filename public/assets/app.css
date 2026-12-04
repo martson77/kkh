@@ -1400,15 +1400,17 @@ button {
   margin-bottom: 16px;
 }
 
+/* Search and year links share one compact row so the sticky bar stays low. */
 .repertoire-toolbar {
   position: sticky;
   top: 86px;
   z-index: 5;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
   margin-bottom: 18px;
-  padding: 18px 20px;
+  padding: 8px 10px;
   border: 1px solid rgba(24, 35, 29, 0.08);
   border-radius: var(--radius-md);
   background: rgba(255, 253, 249, 0.96);
@@ -1417,33 +1419,42 @@ button {
 }
 
 .repertoire-search {
+  flex: 1 1 300px;
+  max-width: 440px;
   min-width: 0;
   margin: 0;
 }
 
+/* Visible to screen readers only; the placeholder carries the hint. */
 .repertoire-search label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .repertoire-search-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .repertoire-search input {
   flex: 1 1 auto;
   min-width: 0;
-  height: 48px;
+  height: 40px;
+  margin: 0;
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .repertoire-search input:focus {
@@ -1454,6 +1465,9 @@ button {
 
 .repertoire-search .cta-button {
   flex: 0 0 auto;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 16px;
 }
 
 .repertoire-search .cta-button[hidden] {
@@ -1461,9 +1475,11 @@ button {
 }
 
 .repertoire-status {
-  margin: 8px 0 0;
+  flex: 1 0 100%;
+  margin: 0 0 2px 16px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .repertoire-status:empty {
@@ -1471,16 +1487,21 @@ button {
 }
 
 .repertoire-year-nav {
+  flex: 1 1 200px;
+  min-width: 0;
   display: flex;
-  gap: 6px;
+  gap: 2px;
   overflow-x: auto;
-  scrollbar-width: thin;
-  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.repertoire-year-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .repertoire-year-link {
   flex: 0 0 auto;
-  padding: 6px 12px;
+  padding: 5px 9px;
   border-radius: 999px;
   color: var(--accent-dark);
   font-size: 14px;
@@ -1505,7 +1526,7 @@ button {
 }
 
 .repertoire-year {
-  scroll-margin-top: 230px;
+  scroll-margin-top: 170px;
   padding-top: 18px;
 }
 
@@ -1686,11 +1707,16 @@ button {
   /* A sticky search bar would cover too much of a phone screen. */
   .repertoire-toolbar {
     position: static;
-    padding: 16px;
+    padding: 10px;
   }
 
-  .repertoire-search label {
-    font-size: 13px;
+  .repertoire-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .repertoire-year-nav {
+    flex-basis: 100%;
   }
 
   .repertoire-year {
