@@ -30,7 +30,7 @@ import {
 
 const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const publicDir = path.join(rootDir, "public");
-const assetVersion = "20261204-static-search";
+const assetVersion = "20261204-repertoire-links";
 
 const imageVariantWidths = [500, 800, 1080, 1200, 1600, 2000, 2600, 3200];
 const knownImageWidths = {
@@ -1116,6 +1116,13 @@ function renderHomePage() {
         <p class="section-copy">${aboutPage.paragraphs[0]}</p>
         <div class="section-actions">
           ${button({ href: "/om-oss/", label: "Läs mer om kören", variant: "secondary" })}
+          ${button({
+            href: "/repertoar/",
+            label: "Se vad vi har sjungit",
+            variant: "ghost",
+            track: "repertoire",
+            location: "home_about",
+          })}
         </div>
       </div>
       <aside class="info-panel">
@@ -1848,6 +1855,7 @@ function renderJoinPage() {
       <ul class="bullet-list">
         ${joinPage.practicals.map((item) => `<li>${item}</li>`).join("")}
       </ul>
+      <p class="info-panel-link"><a href="/repertoar/" data-track="repertoire" data-track-location="join_practical">Se vad vi har sjungit sedan 2017 →</a></p>
     </div>
   </div>
 </section>

@@ -1755,3 +1755,17 @@ button {
     font-size: 14px;
   }
 }
+
+.info-panel-link {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.info-panel-link a {
+  display: inline;
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
