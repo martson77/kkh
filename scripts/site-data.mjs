@@ -294,14 +294,13 @@ export const futureProjects = [
   {
     title: "Hösten 2026",
     summary:
-      "Efter samarbetet med Johann Sebastian Bach-Chor från Hamburg fortsätter hösten 2026 med adventskonserter i Högalid och ett framförande av Monteverdis Mariavesper.",
+      "Efter samarbetet med Johann Sebastian Bach-Chor från Hamburg och adventskonserterna i Högalid avslutas hösten 2026 med Monteverdis Mariavesper.",
     paragraphs: [
       "Den 11 oktober gästade Kammarkören Högalid Kreuzkirche Ottensen i Hamburg för en barockkonsert tillsammans med Johann Sebastian Bach-Chor, och den 25 oktober framfördes samma program i Högalidskyrkan.",
-      "Därefter följer Vi sjunger in advent – adventskonserter med mer än 100 sångare från församlingens körer – den 29 november kl 16.00 och 18.00, och Monteverdis Mariavesper den 20 december kl 16.00 tillsammans med Högalids oratoriekör, Högalids unga röster, solister och stor barockorkester.",
+      "På första advent, den 29 november, sjöng mer än 100 sångare från församlingens körer in advent i Högalidskyrkan. Säsongen avslutas med Monteverdis Mariavesper den 20 december kl 16.00 tillsammans med Högalids oratoriekör, Högalids unga röster, solister och stor barockorkester.",
     ],
     bullets: [
-      "Högmässa den 8 november kl 11.00",
-      "Vi sjunger in advent den 29 november kl 16.00 och 18.00",
+      "Lunch med Monteverdi den 20 december kl 12.30",
       "Monteverdis Mariavesper den 20 december kl 16.00",
     ],
     aboutNote:
@@ -511,7 +510,7 @@ export const concerts = [
     shortTitle: "Vi sjunger in advent",
     teaser: "Adventskonsert med mer än 100 sångare – två tillfällen på första advent.",
     summary:
-      "Kammarkören Högalid sjunger in advent i Högalidskyrkan tillsammans med Högalids oratoriekör, Högalids unga röster och Högalids damkör, med Jonathan Jennesjö på trumpet. Insamlingskonsert till förmån för Act Svenska kyrkan.",
+      "Kammarkören Högalid sjöng in advent i Högalidskyrkan tillsammans med Högalids oratoriekör, Högalids unga röster och Högalids damkör, med Jonathan Jennesjö på trumpet. Insamlingskonsert till förmån för Act Svenska kyrkan.",
     // `start`/`end` mirror the first performance for scripts that only read one time.
     start: "2026-11-29T16:00:00+01:00",
     end: "2026-11-29T17:00:00+01:00",
@@ -552,9 +551,9 @@ export const concerts = [
     posterImage: "/assets/imported/concerts/hogalid-exterior.jpg",
     imageCredit: "Arild Vågen / Wikimedia Commons (CC BY-SA 3.0)",
     description: [
-      "Härlig adventskonsert med mer än 100 sångare! På första advent, söndagen den 29 november, fyller Kammarkören Högalid, Högalids oratoriekör, Högalids unga röster och Högalids damkör Högalidskyrkan med adventsmusik – tillsammans med trumpetaren Jonathan Jennesjö.",
-      "Konserten ges två gånger samma eftermiddag, kl 16.00 och kl 18.00, och är cirka en timme lång. Dirigenter är Alexandra Wolfgang, Benedikt Melichar och Leon Tscholl.",
-      "Det här är en insamlingskonsert: intäkterna går till Act Svenska kyrkan. Entré 50 kr via Tickster, och vid biljettköpet kan du även ge en extra gåva.",
+      "På första advent, söndagen den 29 november 2026, fyllde mer än 100 sångare Högalidskyrkan med adventsmusik. Kammarkören Högalid, Högalids oratoriekör, Högalids unga röster och Högalids damkör sjöng tillsammans med trumpetaren Jonathan Jennesjö.",
+      "Konserten gavs två gånger samma eftermiddag, kl 16.00 och kl 18.00. Dirigenter var Alexandra Wolfgang, Benedikt Melichar och Leon Tscholl.",
+      "Det var en insamlingskonsert där intäkterna gick till Act Svenska kyrkan. Tack till alla som kom, lyssnade och bidrog!",
     ],
     programIntro: "Kammarkören Högalids del av programmet:",
     program: [
@@ -593,7 +592,7 @@ export const concerts = [
       {
         title: "Biljetter och entré",
         body:
-          "Entré 50 kr. Alla behöver biljett, även barn. Biljetter köps via Tickster – välj konserten kl 16.00 eller kl 18.00. Entrén öppnar en halvtimme före start.",
+          "Entrén var 50 kr och biljetterna såldes via Tickster. Intäkterna gick till Act Svenska kyrkan.",
       },
     ],
   },
