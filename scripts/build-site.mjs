@@ -45,6 +45,7 @@ const knownImageWidths = {
   "/assets/imported/kammarkoren-hogalid-herrar-2026.jpg": 1440,
   "/assets/imported/concerts/monteverdi-portrait.jpg": 520,
   "/assets/imported/concerts/hogalidskyrkan-vinter.jpg": 2000,
+  "/assets/imported/concerts/mariavesper-madonna.jpg": 2000,
   "/assets/external/cdn.prod.website-files.com/66138d74ede779973813c4af/673f3e4497ad5ca1eb93445e_bach-juloratoriet.jpg":
     1826,
 };

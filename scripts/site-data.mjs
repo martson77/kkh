@@ -623,18 +623,20 @@ export const concerts = [
     ticketPrice: "150",
     ticketCurrency: "SEK",
     organizers: ["Högalids församling", "Kammarkören Högalid"],
-    // Same image as the parish's Tickster listing for the concert.
-    heroImage: "/assets/imported/concerts/hogalidskyrkan-vinter.jpg",
+    // Same image as the parish's official poster for the concert.
+    heroImage: "/assets/imported/concerts/mariavesper-madonna.jpg",
     heroImageAlt:
-      "Högalidskyrkan och Södermalm i snö, fotograferat från luften med Riddarfjärden i bakgrunden.",
-    // The church sits in the right part of the wide photo; keep it in view when cropped.
-    heroImagePosition: "78% 50%",
-    socialImage: "/assets/imported/concerts/hogalidskyrkan-vinter.jpg",
-    posterImage: "/assets/imported/concerts/hogalidskyrkan-vinter.jpg",
+      "Målning av Jungfru Maria i blå slöja med sänkt blick, mot en guldbakgrund med strålar och stjärnor.",
+    // Mary's face sits in the right part of the wide image; keep it in view when cropped.
+    heroImagePosition: "72% 45%",
+    socialImage: "/assets/imported/concerts/mariavesper-madonna.jpg",
+    posterImage: "/assets/imported/concerts/mariavesper-madonna.jpg",
+    posterPdfSource: "/assets/imported/concerts/affisch-musik-konsert-20261220-mariavesper.pdf",
+    posterTitle: "Monteverdi – Mariaevesper",
     posterProgramText:
-      "Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster med solister och stor barockorkester.",
+      "Monteverdis festliga 1600-talsverk framförs med stor barockorkester och flera orglar samt Högalids oratoriekör, Högalids unga röster och Kammarkören Högalid; Andrea Oberparleiter och Eleonora Poigant, sopraner; Thomas Volle och Simon Frank, tenorer; Leon Tscholl och Benedikt Melichar, dirigenter.",
     posterAccessText:
-      "Biljetter 150 kr via Tickster. Intäkterna går till Act Svenska kyrkan.",
+      "Entré 150 kr via tickster.com. Intäkterna går till Act Svenska kyrkan.",
     imageCredit: "Högalids församling",
     description: [
       "Säsongen avslutas med Monteverdis Mariavesper i Högalidskyrkan – ett festligt 1600-talsverk och ett av den tidiga barockens mest betydande. Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster framför verket tillsammans med en stor barockorkester och flera orglar.",
