@@ -304,13 +304,13 @@ export const futureProjects = [
       "Vårterminen börjar den 14 januari. Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
     paragraphs: [
       "Vårterminen 2027 börjar med första repetitionen torsdagen den 14 januari. Vill du sjunga med oss är terminsstarten ett bra tillfälle att höra av dig.",
-      "Kören medverkar i högmässan söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är söndagen den 21 mars, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
+      "Kören medverkar i högmässan kl 11 söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är söndagen den 21 mars kl 16, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
     ],
     bullets: [
       "Terminsstart torsdag 14 januari",
-      "Högmässa söndag 21 februari",
-      "Konsert söndag 21 mars",
-      "Högmässa söndag 16 maj",
+      "Högmässa söndag 21 februari kl 11",
+      "Konsert söndag 21 mars kl 16",
+      "Högmässa söndag 16 maj kl 11",
       "Konsert i Norberg lördag 5 juni kl 18",
       "Konsert i Högalidskyrkan söndag 6 juni kl 16",
     ],
