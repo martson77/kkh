@@ -612,9 +612,9 @@ export const concerts = [
     title: "Monteverdis Mariavesper",
     shortTitle: "Monteverdis Mariavesper",
     teaser:
-      "Tre körer, solister, stor barockorkester och flera orglar – säsongens final i Högalidskyrkan.",
+      "Tre körer, solister, stor barockorkester och flera orglar avslutade hösten 2026 i Högalidskyrkan.",
     summary:
-      "Monteverdis festliga 1600-talsverk med stor barockorkester och flera orglar framförs av Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster. Insamlingskonsert till förmån för Act Svenska kyrkan.",
+      "Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster framförde Monteverdis festliga 1600-talsverk med stor barockorkester och flera orglar. Insamlingskonsert till förmån för Act Svenska kyrkan.",
     // Tickster: doors open 15.30, the concert lasts about two hours.
     start: "2026-12-20T16:00:00+01:00",
     end: "2026-12-20T18:00:00+01:00",
@@ -643,20 +643,11 @@ export const concerts = [
       "Entré 150 kr via tickster.com. Intäkterna går till Act Svenska kyrkan.",
     imageCredit: "Högalids församling",
     description: [
-      "Säsongen avslutas med Monteverdis Mariavesper i Högalidskyrkan – ett festligt 1600-talsverk och ett av den tidiga barockens mest betydande. Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster framför verket tillsammans med en stor barockorkester och flera orglar.",
-      "Solister är sopranerna Andrea Oberparleiter och Eleonora Poigant och tenorerna Thomas Volle och Simon Frank. Leon Tscholl och Benedikt Melichar dirigerar.",
-      "Konserten är en insamlingskonsert – intäkterna går till Act Svenska kyrkan, Svenska kyrkans internationella biståndsorganisation. Konserten är cirka två timmar lång och biljetter (150 kr) bokas via Tickster.",
+      "Söndagen den 20 december 2026 avslutades hösten med Monteverdis Mariavesper i Högalidskyrkan – ett festligt 1600-talsverk och ett av den tidiga barockens mest betydande. Kammarkören Högalid, Högalids oratoriekör och Högalids unga röster framförde verket tillsammans med en stor barockorkester och flera orglar.",
+      "Solister var sopranerna Andrea Oberparleiter och Eleonora Poigant och tenorerna Thomas Volle och Simon Frank. Leon Tscholl och Benedikt Melichar dirigerade.",
+      "Samma dag inleddes med Lunch med Monteverdi i församlingshuset, där Karin Birgersson från Sveriges Radio och Åsa Bertilsson berättade om tonsättaren och verket över en sopplunch.",
+      "Det var en insamlingskonsert där intäkterna gick till Act Svenska kyrkan, Svenska kyrkans internationella biståndsorganisation. Tack till alla som kom, lyssnade och bidrog!",
     ],
-    lunch: {
-      title: "Lunch med Monteverdi",
-      start: "2026-12-20T12:30:00+01:00",
-      venue: "Högalids församlingshus, stora salen",
-      menu: "Italiensk grönsakssoppa med pistou",
-      price: "50 kr (självkostnadspris)",
-      description:
-        "Karin Birgersson från Sveriges Radio och Åsa Bertilsson berättar om tonsättaren Claudio Monteverdi och hans Mariavesper medan sopplunchen serveras.",
-      concertNote: "Lunchen hålls på konsertdagen. Konserten börjar kl. 16.00 samma dag.",
-    },
     program: ["Claudio Monteverdi (1567–1643): Mariavesper (Vespro della Beata Vergine, 1610)"],
     performers: [
       "Kammarkören Högalid",
@@ -679,17 +670,12 @@ export const concerts = [
       {
         title: "Resa hit",
         body:
-          "Tunnelbana till Hornstull är smidigast. Räkna med en kort promenad upp till kyrkan. Det finns mycket få parkeringsplatser vid kyrkan – alternativen är gatuparkering eller Högalidsgaraget (infart via Lignagatan och sedan Hornsbruksgatan).",
+          "Tunnelbana till Hornstull är smidigast. Räkna med en kort promenad upp till kyrkan.",
       },
       {
         title: "Biljetter och entré",
         body:
-          "Biljetter kostar 150 kr och bokas via Tickster – alla behöver en biljett, och du väljer plats när du bokar. Entrén öppnar kl 15.30 och konserten är cirka två timmar lång. Intäkterna går till Act Svenska kyrkan.",
-      },
-      {
-        title: "Väskor och barnvagnar",
-        body:
-          "Lämna gärna väskor och kassar hemma – väskkontroll kan förekomma. Barnvagnar får inte tas med in i kyrkan vid stora evenemang men kan låsas fast vid pollarna på kyrkplan. Ta med eget lås.",
+          "Biljetterna kostade 150 kr och såldes via Tickster. Intäkterna gick till Act Svenska kyrkan.",
       },
     ],
   },
