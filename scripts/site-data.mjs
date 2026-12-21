@@ -680,6 +680,127 @@ export const concerts = [
     ],
   },
   {
+    // Title, program and ticket link are not set yet; keep the slug when they are.
+    slug: "varkonsert-2027",
+    title: "Vårkonsert i Högalidskyrkan",
+    shortTitle: "Vårkonsert i Högalidskyrkan",
+    teaser: "Vårens första konsert med Kammarkören Högalid – program presenteras snart.",
+    summary:
+      "Kammarkören Högalid sjunger vårens första konsert i Högalidskyrkan söndagen den 21 mars 2027. Program och biljettinformation publiceras snart.",
+    start: "2027-03-21T16:00:00+01:00",
+    end: "2027-03-21T17:00:00+01:00",
+    venue: "Högalidskyrkan",
+    address: "Högalids kyrkväg 11, 117 30 Stockholm",
+    transport:
+      "Tunnelbana till Hornstull och därefter en kort promenad upp mot Högalidskyrkan.",
+    organizers: ["Högalids församling", "Kammarkören Högalid"],
+    heroImage: "/assets/imported/kammarkoren-hogalid-sjunger-2026.jpg",
+    heroImageAlt: "Sångare i Kammarkören Högalid sjunger framför altaret i Högalidskyrkan.",
+    socialImage: "/assets/imported/kammarkoren-hogalid-sjunger-2026.jpg",
+    imageCredit: "Foto: Mats Edman",
+    description: [
+      "Söndagen den 21 mars 2027 kl 16 sjunger Kammarkören Högalid vårens första konsert i Högalidskyrkan under ledning av Benedikt Melichar.",
+      "Programmet och information om biljetter publiceras här så snart de är klara. Lägg gärna till konserten i din kalender redan nu.",
+    ],
+    program: ["Programmet presenteras snart."],
+    performers: ["Kammarkören Högalid", "Benedikt Melichar, dirigent"],
+    planVisit: [
+      {
+        title: "Hitta hit",
+        body:
+          "Högalidskyrkan ligger på Södermalm i Stockholm. Adress: Högalids kyrkväg 11, 117 30 Stockholm.",
+      },
+      {
+        title: "Resa hit",
+        body:
+          "Tunnelbana till Hornstull är smidigast. Räkna med en kort promenad upp till kyrkan.",
+      },
+      {
+        title: "Biljetter och entré",
+        body:
+          "Information om biljetter och entré publiceras här så snart den är klar.",
+      },
+    ],
+  },
+  {
+    // Title, program, exact venue and ticket link are not set yet; keep the slug when they are.
+    slug: "konsert-norberg-2027",
+    title: "Konsert i Norberg",
+    shortTitle: "Konsert i Norberg",
+    teaser: "Kammarkören Högalid på miniturné – första stopp Norberg.",
+    summary:
+      "Kören inleder miniturnén med en konsert i Norberg lördagen den 5 juni 2027 kl 18. Dagen efter sjunger kören i Högalidskyrkan.",
+    start: "2027-06-05T18:00:00+02:00",
+    // Approximate; update when the program is set.
+    end: "2027-06-05T19:30:00+02:00",
+    venue: "Norberg",
+    address: "Norberg",
+    organizers: ["Kammarkören Högalid"],
+    heroImage: "/assets/imported/kammarkoren-hogalid-hogalidskyrkan-2026.jpg",
+    heroImageAlt: "Kammarkören Högalid samlad framför altaret i Högalidskyrkan.",
+    socialImage: "/assets/imported/kammarkoren-hogalid-hogalidskyrkan-2026.jpg",
+    imageCredit: "Foto: Mats Edman",
+    description: [
+      "I juni ger sig Kammarkören Högalid ut på en miniturné. Första stopp är Norberg i Västmanland lördagen den 5 juni 2027 kl 18. Dagen efter, söndagen den 6 juni kl 16, sjunger kören i Högalidskyrkan i Stockholm.",
+      "Program, konsertlokal och information om entré publiceras här så snart de är klara.",
+    ],
+    program: ["Programmet presenteras snart."],
+    performers: ["Kammarkören Högalid", "Benedikt Melichar, dirigent"],
+    planVisit: [
+      {
+        title: "Hitta hit",
+        body: "Konserten hålls i Norberg. Exakt plats publiceras snart.",
+      },
+      {
+        title: "Biljetter och entré",
+        body: "Information om biljetter och entré publiceras här så snart den är klar.",
+      },
+    ],
+  },
+  {
+    // Title, program and ticket link are not set yet; keep the slug when they are.
+    slug: "sommarkonsert-2027",
+    title: "Sommarkonsert i Högalidskyrkan",
+    shortTitle: "Sommarkonsert i Högalidskyrkan",
+    teaser: "Miniturnén avslutas hemma i Högalidskyrkan – program presenteras snart.",
+    summary:
+      "Kammarkören Högalid avslutar vårterminen och sin miniturné med en konsert i Högalidskyrkan söndagen den 6 juni 2027 kl 16. Program och biljettinformation publiceras snart.",
+    start: "2027-06-06T16:00:00+02:00",
+    end: "2027-06-06T17:30:00+02:00",
+    venue: "Högalidskyrkan",
+    address: "Högalids kyrkväg 11, 117 30 Stockholm",
+    transport:
+      "Tunnelbana till Hornstull och därefter en kort promenad upp mot Högalidskyrkan.",
+    organizers: ["Högalids församling", "Kammarkören Högalid"],
+    heroImage: "/assets/imported/kammarkoren-hogalid-hogalidskyrkan-2026.jpg",
+    heroImageAlt: "Kammarkören Högalid samlad framför altaret i Högalidskyrkan.",
+    socialImage: "/assets/imported/kammarkoren-hogalid-hogalidskyrkan-2026.jpg",
+    imageCredit: "Foto: Mats Edman",
+    description: [
+      "Söndagen den 6 juni 2027 kl 16 avslutar Kammarkören Högalid vårterminen med en konsert i Högalidskyrkan. Det är andra stoppet på körens miniturné – dagen innan sjunger kören i Norberg.",
+      "Programmet och information om biljetter publiceras här så snart de är klara. Lägg gärna till konserten i din kalender redan nu.",
+    ],
+    program: ["Programmet presenteras snart."],
+    performers: ["Kammarkören Högalid", "Benedikt Melichar, dirigent"],
+    planVisit: [
+      {
+        title: "Hitta hit",
+        body:
+          "Högalidskyrkan ligger på Södermalm i Stockholm. Adress: Högalids kyrkväg 11, 117 30 Stockholm.",
+      },
+      {
+        title: "Resa hit",
+        body:
+          "Tunnelbana till Hornstull är smidigast. Räkna med en kort promenad upp till kyrkan.",
+      },
+      {
+        title: "Biljetter och entré",
+        body:
+          "Information om biljetter och entré publiceras här så snart den är klar.",
+      },
+    ],
+  },
+  {
     title: "Passionskonsert – Lidandets vägar",
     shortTitle: "Passionskonsert – Lidandets vägar",
     teaser: "Marcuspassion, Hiob och Stabat Mater i ett passionstätt program.",

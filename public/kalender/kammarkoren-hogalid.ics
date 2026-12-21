@@ -5,5 +5,34 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Kammarkören Högalid – kommande konserter
 X-WR-TIMEZONE:Europe/Stockholm
-
+BEGIN:VEVENT
+UID:varkonsert-2027@kammarkorenhogalid.se
+DTSTAMP:20270321T150000Z
+DTSTART:20270321T150000Z
+DTEND:20270321T160000Z
+SUMMARY:Vårkonsert i Högalidskyrkan
+DESCRIPTION:Kammarkören Högalid sjunger vårens första konsert i Högalidskyrkan söndagen den 21 mars 2027. Program och biljettinformation publiceras snart.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/varkonsert-2027/
+LOCATION:Högalidskyrkan\, Högalids kyrkväg 11\, 117 30 Stockholm
+URL:https://www.kammarkorenhogalid.se/konserter/varkonsert-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:konsert-norberg-2027@kammarkorenhogalid.se
+DTSTAMP:20270605T160000Z
+DTSTART:20270605T160000Z
+DTEND:20270605T173000Z
+SUMMARY:Konsert i Norberg
+DESCRIPTION:Kören inleder miniturnén med en konsert i Norberg lördagen den 5 juni 2027 kl 18. Dagen efter sjunger kören i Högalidskyrkan.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/konsert-norberg-2027/
+LOCATION:Norberg\, Norberg
+URL:https://www.kammarkorenhogalid.se/konserter/konsert-norberg-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:sommarkonsert-2027@kammarkorenhogalid.se
+DTSTAMP:20270606T140000Z
+DTSTART:20270606T140000Z
+DTEND:20270606T153000Z
+SUMMARY:Sommarkonsert i Högalidskyrkan
+DESCRIPTION:Kammarkören Högalid avslutar vårterminen och sin miniturné med en konsert i Högalidskyrkan söndagen den 6 juni 2027 kl 16. Program och biljettinformation publiceras snart.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/sommarkonsert-2027/
+LOCATION:Högalidskyrkan\, Högalids kyrkväg 11\, 117 30 Stockholm
+URL:https://www.kammarkorenhogalid.se/konserter/sommarkonsert-2027/
+END:VEVENT
 END:VCALENDAR

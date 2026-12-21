@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kammarkören Högalid//Konsertkalender//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sommarkonsert i Högalidskyrkan | Kammarkören Högalid
+X-WR-TIMEZONE:Europe/Stockholm
+BEGIN:VEVENT
+UID:sommarkonsert-2027@kammarkorenhogalid.se
+DTSTAMP:20270606T140000Z
+DTSTART:20270606T140000Z
+DTEND:20270606T153000Z
+SUMMARY:Sommarkonsert i Högalidskyrkan
+DESCRIPTION:Kammarkören Högalid avslutar vårterminen och sin miniturné med en konsert i Högalidskyrkan söndagen den 6 juni 2027 kl 16. Program och biljettinformation publiceras snart.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/sommarkonsert-2027/
+LOCATION:Högalidskyrkan\, Högalids kyrkväg 11\, 117 30 Stockholm
+URL:https://www.kammarkorenhogalid.se/konserter/sommarkonsert-2027/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kammarkören Högalid//Konsertkalender//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vårkonsert i Högalidskyrkan | Kammarkören Högalid
+X-WR-TIMEZONE:Europe/Stockholm
+BEGIN:VEVENT
+UID:varkonsert-2027@kammarkorenhogalid.se
+DTSTAMP:20270321T150000Z
+DTSTART:20270321T150000Z
+DTEND:20270321T160000Z
+SUMMARY:Vårkonsert i Högalidskyrkan
+DESCRIPTION:Kammarkören Högalid sjunger vårens första konsert i Högalidskyrkan söndagen den 21 mars 2027. Program och biljettinformation publiceras snart.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/varkonsert-2027/
+LOCATION:Högalidskyrkan\, Högalids kyrkväg 11\, 117 30 Stockholm
+URL:https://www.kammarkorenhogalid.se/konserter/varkonsert-2027/
+END:VEVENT
+END:VCALENDAR

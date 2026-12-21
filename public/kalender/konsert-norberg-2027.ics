@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kammarkören Högalid//Konsertkalender//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Konsert i Norberg | Kammarkören Högalid
+X-WR-TIMEZONE:Europe/Stockholm
+BEGIN:VEVENT
+UID:konsert-norberg-2027@kammarkorenhogalid.se
+DTSTAMP:20270605T160000Z
+DTSTART:20270605T160000Z
+DTEND:20270605T173000Z
+SUMMARY:Konsert i Norberg
+DESCRIPTION:Kören inleder miniturnén med en konsert i Norberg lördagen den 5 juni 2027 kl 18. Dagen efter sjunger kören i Högalidskyrkan.\n\nBiljettlänk publiceras på konsertsidan senare.\nMer information: https://www.kammarkorenhogalid.se/konserter/konsert-norberg-2027/
+LOCATION:Norberg\, Norberg
+URL:https://www.kammarkorenhogalid.se/konserter/konsert-norberg-2027/
+END:VEVENT
+END:VCALENDAR
