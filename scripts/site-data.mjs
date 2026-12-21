@@ -241,7 +241,7 @@ export const joinFaq = [
   {
     question: "När tar kören in nya sångare?",
     answer:
-      "Vi tar vanligtvis in nya sångare i början av varje termin. Vårterminen 2027 börjar torsdagen den 14 januari. Du kan skicka en intresseanmälan redan nu, så hör vi av oss när nästa provsjungning planeras.",
+      "Vi tar vanligtvis in nya sångare i början av varje termin. Du kan skicka en intresseanmälan redan nu, så hör vi av oss när nästa provsjungning planeras.",
   },
   {
     question: "Hur går provsjungningen till?",
@@ -301,13 +301,11 @@ export const futureProjects = [
   {
     title: "Våren 2027",
     summary:
-      "Vårterminen börjar den 14 januari. Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
+      "Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
     paragraphs: [
-      "Vårterminen 2027 börjar med första repetitionen torsdagen den 14 januari. Vill du sjunga med oss är terminsstarten ett bra tillfälle att höra av dig.",
       "Kören medverkar i högmässan kl 11 söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är söndagen den 21 mars kl 16, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
     ],
     bullets: [
-      "Terminsstart torsdag 14 januari",
       "Högmässa söndag 21 februari kl 11",
       "Konsert söndag 21 mars kl 16",
       "Högmässa söndag 16 maj kl 11",
