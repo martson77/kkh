@@ -301,19 +301,19 @@ export const futureProjects = [
   {
     title: "Våren 2027",
     summary:
-      "Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
+      "Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor i Högalidskyrkan och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
     paragraphs: [
-      "Kören medverkar i högmässan kl 11 söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är söndagen den 21 mars kl 16, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
+      "Kören medverkar i högmässan i Högalidskyrkan kl 11 söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är i Högalidskyrkan söndagen den 21 mars kl 16, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
     ],
     bullets: [
-      "Högmässa söndag 21 februari kl 11",
-      "Konsert söndag 21 mars kl 16",
-      "Högmässa söndag 16 maj kl 11",
+      "Högmässa i Högalidskyrkan söndag 21 februari kl 11",
+      "Konsert i Högalidskyrkan söndag 21 mars kl 16",
+      "Högmässa i Högalidskyrkan söndag 16 maj kl 11",
       "Konsert i Norberg lördag 5 juni kl 18",
       "Konsert i Högalidskyrkan söndag 6 juni kl 16",
     ],
     aboutNote:
-      "Våren 2027 omfattar en konsert i mars, två högmässor och en miniturné i juni med konserter i Norberg och Högalidskyrkan.",
+      "Våren 2027 omfattar en konsert i mars, två högmässor i Högalidskyrkan och en miniturné i juni med konserter i Norberg och Högalidskyrkan.",
   },
 ];
 
