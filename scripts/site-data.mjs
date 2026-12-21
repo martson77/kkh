@@ -241,7 +241,7 @@ export const joinFaq = [
   {
     question: "När tar kören in nya sångare?",
     answer:
-      "Vi tar vanligtvis in nya sångare i början av varje termin. Du kan skicka en intresseanmälan redan nu, så hör vi av oss när nästa provsjungning planeras.",
+      "Vi tar vanligtvis in nya sångare i början av varje termin. Vårterminen 2027 börjar torsdagen den 14 januari. Du kan skicka en intresseanmälan redan nu, så hör vi av oss när nästa provsjungning planeras.",
   },
   {
     question: "Hur går provsjungningen till?",
@@ -271,7 +271,7 @@ export const joinFaq = [
 
 export const recruitment = {
   active: true,
-  season: "Våren 2026",
+  season: "Våren 2027",
   statusLabel: "Vi välkomnar nya sångare",
   shortPitch:
     "Kammarkören Högalid söker sångare med god körvana som vill sjunga på hög konstnärlig nivå.",
@@ -299,19 +299,23 @@ export const automationSettings = {
 
 export const futureProjects = [
   {
-    title: "Hösten 2026",
+    title: "Våren 2027",
     summary:
-      "Efter samarbetet med Johann Sebastian Bach-Chor från Hamburg och adventskonserterna i Högalid avslutas hösten 2026 med Monteverdis Mariavesper.",
+      "Vårterminen börjar den 14 januari. Under våren sjunger Kammarkören Högalid en konsert den 21 mars, medverkar i två högmässor och avslutar terminen med en miniturné till Norberg och Högalid i juni.",
     paragraphs: [
-      "Den 11 oktober gästade Kammarkören Högalid Kreuzkirche Ottensen i Hamburg för en barockkonsert tillsammans med Johann Sebastian Bach-Chor, och den 25 oktober framfördes samma program i Högalidskyrkan.",
-      "På första advent, den 29 november, sjöng mer än 100 sångare från församlingens körer in advent i Högalidskyrkan. Säsongen avslutas med Monteverdis Mariavesper den 20 december kl 16.00 tillsammans med Högalids oratoriekör, Högalids unga röster, solister och stor barockorkester.",
+      "Vårterminen 2027 börjar med första repetitionen torsdagen den 14 januari. Vill du sjunga med oss är terminsstarten ett bra tillfälle att höra av dig.",
+      "Kören medverkar i högmässan söndagen den 21 februari och söndagen den 16 maj. Vårens första konsert är söndagen den 21 mars, och terminen avslutas med en miniturné i juni: konsert i Norberg lördagen den 5 juni kl 18 och i Högalidskyrkan söndagen den 6 juni kl 16.",
     ],
     bullets: [
-      "Lunch med Monteverdi den 20 december kl 12.30",
-      "Monteverdis Mariavesper den 20 december kl 16.00",
+      "Terminsstart torsdag 14 januari",
+      "Högmässa söndag 21 februari",
+      "Konsert söndag 21 mars",
+      "Högmässa söndag 16 maj",
+      "Konsert i Norberg lördag 5 juni kl 18",
+      "Konsert i Högalidskyrkan söndag 6 juni kl 16",
     ],
     aboutNote:
-      "Hösten 2026 omfattar ett internationellt samarbete med Johann Sebastian Bach-Chor i Hamburg, adventskonserter i Högalid och ett framförande av Monteverdis Mariavesper.",
+      "Våren 2027 omfattar en konsert i mars, två högmässor och en miniturné i juni med konserter i Norberg och Högalidskyrkan.",
   },
 ];
 
